@@ -41,6 +41,11 @@ crism image apply --file image.wim --index 1 --apply-dir ./out
 crism image capture --capture-dir ./src --file out.wim --name "MyImage"
 ```
 
+## Verification
+
+Automated CI runs on Linux, macOS, and Windows against **34 synthetic test vectors (65 files)**.
+See **[TESTING.md](TESTING.md)** for the full Windows 11 26H2 black-box `DISM` compatibility matrix.
+
 ## License
 
 Dual-licensed under either of:
