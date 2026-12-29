@@ -459,7 +459,10 @@ fn read_element_text(reader: &mut Reader<&[u8]>, tag: &[u8]) -> Result<String> {
     loop {
         match reader.read_event_into(&mut buf) {
             Ok(Event::Text(e)) => {
-                let unescaped = e.unescape().map_err(|err| {
+                let decoded = e.decode().map_err(|err| {
+                    CrismError::invalid_data("rhXmlData", format!("XML decode error: {err}"))
+                })?;
+                let unescaped = quick_xml::escape::unescape(&decoded).map_err(|err| {
                     CrismError::invalid_data("rhXmlData", format!("XML unescape error: {err}"))
                 })?;
                 text.push_str(&unescaped);

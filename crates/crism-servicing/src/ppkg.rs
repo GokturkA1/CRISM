@@ -178,10 +178,12 @@ fn extract_commands(xml_bytes: &[u8], out: &mut Vec<String>) {
                 }
             }
             Ok(Event::Text(ref t)) if in_cmd => {
-                if let Ok(s) = t.unescape() {
-                    let trimmed = s.trim();
-                    if !trimmed.is_empty() {
-                        out.push(trimmed.to_string());
+                if let Ok(decoded) = t.decode() {
+                    if let Ok(s) = quick_xml::escape::unescape(&decoded) {
+                        let trimmed = s.trim();
+                        if !trimmed.is_empty() {
+                            out.push(trimmed.to_string());
+                        }
                     }
                 }
             }

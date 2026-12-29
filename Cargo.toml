@@ -33,7 +33,7 @@ crism-mount = { path = "crates/crism-mount" }
 crism-core = { path = "crates/crism-core" }
 
 # Permissive-licensed pure-Rust core dependencies
-quick-xml = "0.37"
+quick-xml = "0.41"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha1 = "0.10"

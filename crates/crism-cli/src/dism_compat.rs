@@ -10,9 +10,21 @@ use crism_types::{CrismError, Result};
 ///
 /// Returns `Ok(None)` when arguments are already in modern `crism` subcommand form.
 pub fn normalize_dism_args(raw: &[String]) -> Result<Option<Vec<String>>> {
-    let uses_slash = raw
-        .iter()
-        .any(|arg| arg.starts_with('/') && arg.len() > 1 && !arg.starts_with("//"));
+    if let Some(first) = raw.first() {
+        if is_modern_root_token(first) {
+            return Ok(None);
+        }
+    }
+
+    let mut uses_slash = false;
+    let mut prev_was_flag = false;
+    for arg in raw {
+        if !prev_was_flag && is_dism_slash_token(arg) {
+            uses_slash = true;
+            break;
+        }
+        prev_was_flag = arg.starts_with("--") && !arg.contains('=');
+    }
     if !uses_slash {
         return Ok(None);
     }
@@ -68,7 +80,7 @@ pub fn normalize_dism_args(raw: &[String]) -> Result<Option<Vec<String>>> {
                 has_image = true;
                 push_opt(&mut flags, "--image", value);
             }
-            "imagefile" => push_opt(&mut flags, "--file", value),
+            "imagefile" | "wimfile" => push_opt(&mut flags, "--file", value),
             "swmfile" => push_opt(&mut flags, "--swm-file", value),
             "index" => push_opt(&mut flags, "--index", value),
             "name" => push_opt(&mut flags, "--name", value),
@@ -162,6 +174,35 @@ pub fn normalize_dism_args(raw: &[String]) -> Result<Option<Vec<String>>> {
     Ok(Some(out))
 }
 
+fn is_modern_root_token(tok: &str) -> bool {
+    matches!(
+        tok,
+        "image"
+            | "wimboot"
+            | "ffu"
+            | "feature"
+            | "driver"
+            | "appx"
+            | "ppkg"
+            | "intl"
+            | "-h"
+            | "--help"
+            | "-V"
+            | "--version"
+    )
+}
+
+fn is_dism_slash_token(arg: &str) -> bool {
+    let Some(rest) = arg.strip_prefix('/') else {
+        return false;
+    };
+    if rest.is_empty() || rest.starts_with('/') {
+        return false;
+    }
+    let key_part = rest.split_once(':').map_or(rest, |(k, _)| k);
+    !key_part.contains('/')
+}
+
 fn push_opt(out: &mut Vec<String>, flag: &str, value: Option<String>) {
     out.push(flag.to_string());
     if let Some(v) = value {
@@ -252,5 +293,38 @@ fn map_command(key: &str) -> Option<Vec<&'static str>> {
         | "set-timezone"
         | "set-skuintldefaults" => Some(vec!["intl", "set"]),
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::normalize_dism_args;
+
+    fn strs(xs: &[&str]) -> Vec<String> {
+        xs.iter().map(|s| (*s).to_string()).collect()
+    }
+
+    #[test]
+    fn modern_command_with_unix_abs_path_is_not_treated_as_dism() {
+        let args = strs(&["image", "info", "--file", "/tmp/foo/bar.wim"]);
+        let res = normalize_dism_args(&args);
+        assert!(matches!(res, Ok(None)));
+    }
+
+    #[test]
+    fn dism_wimfile_with_unix_abs_path_normalizes_cleanly() {
+        let args = strs(&["/Get-WimInfo", "/WimFile:/tmp/foo/bar.wim"]);
+        let res = normalize_dism_args(&args);
+        assert_eq!(
+            res.ok().flatten(),
+            Some(strs(&["image", "info", "--file", "/tmp/foo/bar.wim"]))
+        );
+    }
+
+    #[test]
+    fn bare_unix_abs_path_is_not_treated_as_dism() {
+        let args = strs(&["/home/user/image.wim"]);
+        let res = normalize_dism_args(&args);
+        assert!(matches!(res, Ok(None)));
     }
 }

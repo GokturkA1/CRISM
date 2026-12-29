@@ -82,7 +82,7 @@ jobs:
           - target: aarch64-unknown-linux-gnu
             os: ubuntu-latest
             bin: crism
-            apt: gcc-aarch64-linux-gnu
+            apt: gcc-aarch64-linux-gnu libc6-dev-arm64-cross
           - target: aarch64-unknown-linux-musl
             os: ubuntu-latest
             bin: crism
@@ -102,11 +102,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ${{ matrix.apt }}
 
-      - name: Install zig and cargo-zigbuild
+      - name: Install zig
+        if: matrix.use_zigbuild == true
+        uses: mlugg/setup-zig@v2
+
+      - name: Install cargo-zigbuild
         if: matrix.use_zigbuild == true
         uses: taiki-e/install-action@v2
         with:
-          tool: zig,cargo-zigbuild
+          tool: cargo-zigbuild
 
       - name: Build release binary
         shell: bash
