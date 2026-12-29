@@ -1,0 +1,53 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/crism-types",
+    "crates/crism-codecs",
+    "crates/crism-wim",
+    "crates/crism-ntfs",
+    "crates/crism-hive",
+    "crates/crism-disk",
+    "crates/crism-servicing",
+    "crates/crism-mount",
+    "crates/crism-core",
+    "crates/crism-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.80"
+repository = "https://github.com/GokturkA1/CRISM"
+
+[workspace.dependencies]
+# Internal workspace crates
+crism-types = { path = "crates/crism-types" }
+crism-codecs = { path = "crates/crism-codecs" }
+crism-wim = { path = "crates/crism-wim" }
+crism-ntfs = { path = "crates/crism-ntfs" }
+crism-hive = { path = "crates/crism-hive" }
+crism-disk = { path = "crates/crism-disk" }
+crism-servicing = { path = "crates/crism-servicing" }
+crism-mount = { path = "crates/crism-mount" }
+crism-core = { path = "crates/crism-core" }
+
+# Permissive-licensed pure-Rust core dependencies
+quick-xml = "0.37"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+sha2 = "0.10"
+thiserror = "2"
+zeroize = { version = "1", features = ["derive"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"

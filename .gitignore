@@ -1,0 +1,13 @@
+/target
+specs_26H2/
+*.swp
+*.bak
+*.crism.bak
+*.tmp
+*.log
+*.pdb
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.crism-meta/

@@ -1,0 +1,31 @@
+[package]
+name = "crism-ntfs"
+description = "Virtual tree, lossless NTFS metadata sidecar, RP_FIX, and WOF/CompactOS support for crism."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+# Platform-specific Win32 NTFS/WOF bridge (data structures ready; no unsafe FFI yet).
+ntfs-windows = []
+# Experimental raw NTFS volume writer boundary for Linux/macOS (M3+).
+ntfs-raw = []
+# Optional future SQLite sidecar backend gate (pure-Rust JSONL store stays default).
+sidecar-sqlite = []
+
+[dependencies]
+crism-codecs.workspace = true
+crism-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+crism-wim.workspace = true
+
+[lints]
+workspace = true

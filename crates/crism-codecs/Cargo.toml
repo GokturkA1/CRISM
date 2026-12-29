@@ -1,0 +1,14 @@
+[package]
+name = "crism-codecs"
+description = "Pure-Rust compression and delta codecs (XPRESS, LZX, LZMS, PA30/PA31) for crism."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+crism-types.workspace = true
+
+[lints]
+workspace = true

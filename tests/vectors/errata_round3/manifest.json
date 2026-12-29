@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "description": "Round 3 synthetic reference vector for SECURITYBLOCK_DISK and DIRENTRY.dwSecurityId invariants (zero Windows files or copyrighted content).",
+  "vectors": [
+    {
+      "name": "dism_sd_hl_ads_ref",
+      "format": "wim_v1_13_none_sd_hl_ads_dism26h2",
+      "params": {
+        "dwVersion": "0x00010D00",
+        "dwFlags": "0x00000080",
+        "security_block": {
+          "dwTotalLength": 328,
+          "dwNumEntries": 2,
+          "liSizes": [152, 152],
+          "upper_32_nonzero": false,
+          "padding_bytes": 0,
+          "dir_start_offset": 328,
+          "self_relative": true,
+          "control": "0xA004"
+        },
+        "bad_security_id_count": 0,
+        "xml_dircount": 2,
+        "xml_filecount": 3,
+        "xml_totalbytes": 14656,
+        "xml_hardlinkbytes": 5280,
+        "contents": [
+          "empty/ (dwSecurityId=0, liSubdirOffset=680 -> u64 zero terminator)",
+          "sub/ (dwSecurityId=0, liSubdirOffset=688)",
+          "sub/alpha.txt (dwSecurityId=1, ulHardLink@+0x58=0x001500000002B5C6)",
+          "sub/alpha_link.txt (dwSecurityId=1, same ulHardLink@+0x58)",
+          "sub/beta.bin (dwSecurityId=1, wStreams=3: STREAMENTRY[0] 40B '', [1] 48B 'meta', [2] 56B 'abcde')"
+        ]
+      },
+      "file": "dism_sd_hl_ads_ref.wim",
+      "size": 11930,
+      "sha256": "0fc76ce7c7937902c71934827056fa82b6232b1081bdcd976d37055cc0fb0d63"
+    }
+  ]
+}

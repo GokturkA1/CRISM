@@ -1,0 +1,29 @@
+[package]
+name = "crism-cli"
+description = "Cross-platform command-line interface for crism."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "crism"
+path = "src/main.rs"
+
+[features]
+default = ["dism-aliases", "servicing"]
+dism-aliases = ["crism-core/dism-aliases"]
+servicing = ["crism-core/servicing"]
+
+[dependencies]
+crism-core.workspace = true
+crism-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+crism-hive.workspace = true
+
+[lints]
+workspace = true

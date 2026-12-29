@@ -1,0 +1,17 @@
+[package]
+name = "crism-hive"
+description = "Pure-Rust offline Windows REGF registry hive reader/writer with atomic rollback."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+crism-types.workspace = true
+
+[dev-dependencies]
+sha2.workspace = true
+
+[lints]
+workspace = true

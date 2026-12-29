@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic black-box golden test vectors generated solely from deterministic dummy data (no Windows binaries or copyrighted content).",
+  "vectors": [
+    {
+      "name": "xpress_plain_text_4k",
+      "format": "xpress_plain",
+      "params": {
+        "format_code": "0x0003",
+        "engine": "STANDARD"
+      },
+      "raw_file": "xpress_plain_text_4k.raw.bin",
+      "raw_size": 4096,
+      "raw_sha256": "d9907cf7b3973e09e5fe282b35f485a62215f87dcf681c8e90c7aa90921c2ba0",
+      "comp_file": "xpress_plain_text_4k.comp.bin",
+      "comp_size": 88,
+      "comp_sha256": "fea224749676391f984e7b4846e60d67b570b46ace642f11be4cb2e923758fa3"
+    },
+    {
+      "name": "xpress_plain_len_280",
+      "format": "xpress_plain",
+      "params": {
+        "format_code": "0x0003",
+        "case": "ext_byte_overflow_lt_255"
+      },
+      "raw_file": "xpress_plain_len_280.raw.bin",
+      "raw_size": 280,
+      "raw_sha256": "115c139ada7cd0d72468e09c9971cc4f09be762b146de7bcb40d717a256613f9",
+      "comp_file": "xpress_plain_len_280.comp.bin",
+      "comp_size": 9,
+      "comp_sha256": "4644c4deb67c78d4979d270c783ea8f6faad1544c08bc98d3caf7dc9a2326e94"
+    },
+    {
+      "name": "xpress_plain_len_281",
+      "format": "xpress_plain",
+      "params": {
+        "format_code": "0x0003",
+        "case": "ext_u16_overflow"
+      },
+      "raw_file": "xpress_plain_len_281.raw.bin",
+      "raw_size": 281,
+      "raw_sha256": "5097e9bfc220d6ad42514cde50aa7a7b6cb4e783a64d237ba6d574bb1001146d",
+      "comp_file": "xpress_plain_len_281.comp.bin",
+      "comp_size": 11,
+      "comp_sha256": "e7179d19c6bf47eefc819b217fea67dadb2bbbb762efae01c49f423d6258ee6d"
+    },
+    {
+      "name": "xpress_plain_len_65540",
+      "format": "xpress_plain",
+      "params": {
+        "format_code": "0x0003",
+        "case": "ext_u32_overflow"
+      },
+      "raw_file": "xpress_plain_len_65540.raw.bin",
+      "raw_size": 65540,
+      "raw_sha256": "e5f5de63dd701783075a1cb5bfd6ddabf1b7627d6db0ebdc1ef96e7615a360a1",
+      "comp_file": "xpress_plain_len_65540.comp.bin",
+      "comp_size": 15,
+      "comp_sha256": "738454dc1674ef55e1cff180efb618c43c6ca21fc84986f415777a23b2f250d2"
+    },
+    {
+      "name": "xpress_huff_4k",
+      "format": "xpress_huffman",
+      "params": {
+        "format_code": "0x0104",
+        "chunk_size": 4096
+      },
+      "raw_file": "xpress_huff_4k.raw.bin",
+      "raw_size": 4096,
+      "raw_sha256": "d9907cf7b3973e09e5fe282b35f485a62215f87dcf681c8e90c7aa90921c2ba0",
+      "comp_file": "xpress_huff_4k.comp.bin",
+      "comp_size": 315,
+      "comp_sha256": "ded19b037b9824508461a15bc2f94656157f895a42881c0cf0cdb777dbd3cb80"
+    },
+    {
+      "name": "xpress_huff_8k",
+      "format": "xpress_huffman",
+      "params": {
+        "format_code": "0x0104",
+        "chunk_size": 8192
+      },
+      "raw_file": "xpress_huff_8k.raw.bin",
+      "raw_size": 8192,
+      "raw_sha256": "14a6642af0a3216693edf90bf5bc53349c82f09809d6998fa289fec8a291a68b",
+      "comp_file": "xpress_huff_8k.comp.bin",
+      "comp_size": 301,
+      "comp_sha256": "6944332c4f15ebe0c896298581d2fd405cce7d87f62f314ff50714842e6db564"
+    },
+    {
+      "name": "xpress_huff_32k",
+      "format": "xpress_huffman",
+      "params": {
+        "format_code": "0x0104",
+        "chunk_size": 32768
+      },
+      "raw_file": "xpress_huff_32k.raw.bin",
+      "raw_size": 32768,
+      "raw_sha256": "10dafdac5c549e6058fdd3e5beff978fd071a728bccbe32c0a2cad54a43ec255",
+      "comp_file": "xpress_huff_32k.comp.bin",
+      "comp_size": 290,
+      "comp_sha256": "dae4eb33bd05f32a36012696487870d408042dc8114a43428712913a19d96c32"
+    },
+    {
+      "name": "xpress_huff_overflow_275",
+      "format": "xpress_huffman",
+      "params": {
+        "format_code": "0x0104",
+        "case": "length_raw_15_u16"
+      },
+      "raw_file": "xpress_huff_overflow_275.raw.bin",
+      "raw_size": 275,
+      "raw_sha256": "a017fa6ab323d7c59726681c0c5b71afb0aabcfb281e6932542abd48920e4538",
+      "comp_file": "xpress_huff_overflow_275.comp.bin",
+      "comp_size": 263,
+      "comp_sha256": "a324920dfb00c5bc7f33d5fcb0cf1104f0efc2566e7abec20fdb414316cf6e2f"
+    },
+    {
+      "name": "xpress_huff_overflow_65540",
+      "format": "xpress_huffman",
+      "params": {
+        "format_code": "0x0104",
+        "case": "length_raw_15_u16_max"
+      },
+      "raw_file": "xpress_huff_overflow_65540.raw.bin",
+      "raw_size": 65540,
+      "raw_sha256": "e5f5de63dd701783075a1cb5bfd6ddabf1b7627d6db0ebdc1ef96e7615a360a1",
+      "comp_file": "xpress_huff_overflow_65540.comp.bin",
+      "comp_size": 263,
+      "comp_sha256": "a5486ab80c794c0c6b491bbf8c94b736b3ec683eb9b8d99babef0c18924df5ff"
+    },
+    {
+      "name": "lzx_text_32k",
+      "format": "lzx_15_32k",
+      "params": {
+        "window_bits": 15,
+        "window_bytes": 32768,
+        "source_tool": "makecab.exe (CFDATA payload, single chunk)",
+        "first_block_type": 2,
+        "e8_note": "CAB LZX header has 1-bit has_filesize (1 => 32-bit 12000000) + 3-bit block_type + 24-bit block_size (no 1-bit short flag). WIM LZX omits has_filesize/filesize (hardcodes 12000000) and inserts 1-bit is_short_block before 16-bit or 24-bit block_size.",
+        "first_block_type_name": "ALIGNED_OFFSET",
+        "first_block_size": 32768
+      },
+      "raw_file": "lzx_text_32k.raw.bin",
+      "raw_size": 32768,
+      "raw_sha256": "a2ebf7c1a19ed7e085467ba08ac9c32474a0bcd04fc77ec6dac646cb2c61e005",
+      "comp_file": "lzx_text_32k.comp.bin",
+      "comp_size": 160,
+      "comp_sha256": "4953338a5e1cd1718e4f85025de51a4e5edf2258344662e7d051b6a3d5faeca9"
+    },
+    {
+      "name": "lzx_aligned_4k",
+      "format": "lzx_15_32k",
+      "params": {
+        "window_bits": 15,
+        "window_bytes": 32768,
+        "source_tool": "makecab.exe (CFDATA payload, single chunk)",
+        "first_block_type": 1,
+        "e8_note": "CAB LZX header has 1-bit has_filesize (1 => 32-bit 12000000) + 3-bit block_type + 24-bit block_size (no 1-bit short flag). WIM LZX omits has_filesize/filesize (hardcodes 12000000) and inserts 1-bit is_short_block before 16-bit or 24-bit block_size.",
+        "first_block_type_name": "VERBATIM",
+        "first_block_size": 4096
+      },
+      "raw_file": "lzx_aligned_4k.raw.bin",
+      "raw_size": 4096,
+      "raw_sha256": "8e78ba2e6700e8228cba393ff98752fd2e740cbc59282014731eefed509403b5",
+      "comp_file": "lzx_aligned_4k.comp.bin",
+      "comp_size": 220,
+      "comp_sha256": "234307752a3f918bf1d2b54b82a27420626130a76ba44d405ce821a3e813d3c8"
+    },
+    {
+      "name": "lzx_x86_e8_4k",
+      "format": "lzx_15_32k",
+      "params": {
+        "window_bits": 15,
+        "window_bytes": 32768,
+        "source_tool": "makecab.exe (CFDATA payload, single chunk)",
+        "first_block_type": 2,
+        "e8_note": "CAB LZX header has 1-bit has_filesize (1 => 32-bit 12000000) + 3-bit block_type + 24-bit block_size (no 1-bit short flag). WIM LZX omits has_filesize/filesize (hardcodes 12000000) and inserts 1-bit is_short_block before 16-bit or 24-bit block_size.",
+        "first_block_type_name": "ALIGNED_OFFSET",
+        "first_block_size": 4096
+      },
+      "raw_file": "lzx_x86_e8_4k.raw.bin",
+      "raw_size": 4096,
+      "raw_sha256": "5c69a5d61b80559afcd4f69d086858e69088d3c93ce967cebbd64d770ad2b423",
+      "comp_file": "lzx_x86_e8_4k.comp.bin",
+      "comp_size": 424,
+      "comp_sha256": "1d4aef1b3d3f5dc8f1f5d79dd0b634ea854bbf7ec7299f7f88570b5c81a40dab"
+    },
+    {
+      "name": "lzx_random_4k",
+      "format": "lzx_15_32k",
+      "params": {
+        "window_bits": 15,
+        "window_bytes": 32768,
+        "source_tool": "makecab.exe (CFDATA payload, single chunk)",
+        "first_block_type": 3,
+        "e8_note": "CAB LZX header has 1-bit has_filesize (1 => 32-bit 12000000) + 3-bit block_type + 24-bit block_size (no 1-bit short flag). WIM LZX omits has_filesize/filesize (hardcodes 12000000) and inserts 1-bit is_short_block before 16-bit or 24-bit block_size.",
+        "first_block_type_name": "UNCOMPRESSED",
+        "first_block_size": 4096
+      },
+      "raw_file": "lzx_random_4k.raw.bin",
+      "raw_size": 4096,
+      "raw_sha256": "f6acd8dfd48e0ab0b99f83148a7d81398584e52d373ef83156387e50ad9e115f",
+      "comp_file": "lzx_random_4k.comp.bin",
+      "comp_size": 4116,
+      "comp_sha256": "b2151c2def097bd1eda44dbfda10107bfad2858d4bdd0f42c0e75fa4e576c85b"
+    },
+    {
+      "name": "lzms_tiny_6b",
+      "format": "lzms_raw",
+      "params": {
+        "algorithm": "COMPRESS_ALGORITHM_LZMS|COMPRESS_RAW (5|0x20000000)",
+        "roundtrip_verified": true
+      },
+      "raw_file": "lzms_tiny_6b.raw.bin",
+      "raw_size": 6,
+      "raw_sha256": "e9c0f8b575cbfcb42ab3b78ecc87efa3b011d9a5d10b09fa4e96f240bf6a82f5",
+      "comp_file": "lzms_tiny_6b.comp.bin",
+      "comp_size": 6,
+      "comp_sha256": "e9c0f8b575cbfcb42ab3b78ecc87efa3b011d9a5d10b09fa4e96f240bf6a82f5"
+    },
+    {
+      "name": "lzms_text_32k",
+      "format": "lzms_raw",
+      "params": {
+        "algorithm": "COMPRESS_ALGORITHM_LZMS|COMPRESS_RAW (5|0x20000000)",
+        "roundtrip_verified": true
+      },
+      "raw_file": "lzms_text_32k.raw.bin",
+      "raw_size": 32768,
+      "raw_sha256": "a2ebf7c1a19ed7e085467ba08ac9c32474a0bcd04fc77ec6dac646cb2c61e005",
+      "comp_file": "lzms_text_32k.comp.bin",
+      "comp_size": 64,
+      "comp_sha256": "a0a070606d2f6380747a229af26894c845103bae234c51516d937a639724e597"
+    },
+    {
+      "name": "lzms_delta_4k",
+      "format": "lzms_raw",
+      "params": {
+        "algorithm": "COMPRESS_ALGORITHM_LZMS|COMPRESS_RAW (5|0x20000000)",
+        "roundtrip_verified": true
+      },
+      "raw_file": "lzms_delta_4k.raw.bin",
+      "raw_size": 4096,
+      "raw_sha256": "b9edc2077c22546f60411174380a84f5ffc71cd82e8968061ffb928a39146344",
+      "comp_file": "lzms_delta_4k.comp.bin",
+      "comp_size": 110,
+      "comp_sha256": "13b4aca6ef68bb509d6c81bc28a5f4197e9452fcba72ddb6b6f7a3d83e0b41db"
+    },
+    {
+      "name": "lzms_x86_4k",
+      "format": "lzms_raw",
+      "params": {
+        "algorithm": "COMPRESS_ALGORITHM_LZMS|COMPRESS_RAW (5|0x20000000)",
+        "roundtrip_verified": true
+      },
+      "raw_file": "lzms_x86_4k.raw.bin",
+      "raw_size": 4096,
+      "raw_sha256": "5c69a5d61b80559afcd4f69d086858e69088d3c93ce967cebbd64d770ad2b423",
+      "comp_file": "lzms_x86_4k.comp.bin",
+      "comp_size": 442,
+      "comp_sha256": "47c406f6ddb9d076fba2fa73e0094c94013bb7fa50caf52dff202d6d386f5681"
+    },
+    {
+      "name": "pa30_sample",
+      "format": "msdelta_pa30",
+      "params": {
+        "file_type_set": "DELTA_FILE_TYPE_RAW (0x1)",
+        "hash_alg": "CALG_SHA1 (0x8004)",
+        "roundtrip_verified": true
+      },
+      "source_file": "pa30_sample.source.bin",
+      "source_size": 2496,
+      "source_sha256": "6a40641e072c9390e07b6e3423b58d6541275232300dcdef88db20db6b811f68",
+      "target_file": "pa30_sample.target.bin",
+      "target_size": 2504,
+      "target_sha256": "a1ee38641a0390ebbbc6426180f7fb2468489cb7064e658a350ae21ce3dd0e24",
+      "delta_file": "pa30_sample.delta.pa30",
+      "delta_size": 120,
+      "delta_sha256": "143990e2747158db3b2423f1677be0a4f93271c7f5af46b6b3da5bac85349397"
+    },
+    {
+      "name": "sample_wim",
+      "format": "wim_v1_13_uncompressed",
+      "params": {
+        "version": "0x00010D00",
+        "compression": "NONE",
+        "contents": [
+          "dir_a/alpha.txt (32768 B)",
+          "dir_a/beta_link.txt (hardlink -> alpha.txt, ulHardLink=1001, ref_count=2)",
+          "dir_a/gamma.bin (1024 B)",
+          "dir_a/gamma.bin:meta (ADS, 27 B)",
+          "empty_dir/ (empty directory)"
+        ],
+        "wimgapi_check": "OK count=1 xml_bytes=1236",
+        "dism_rc": 740,
+        "wimgapi_load_image": "OK (err=0)",
+        "note": "WIMCreateFile + WIMGetImageCount + WIMGetImageInformation + WIMLoadImage succeeded with err=0; DISM.exe and WIMExtractImagePath require elevation (740 / err=1314) in this environment."
+      },
+      "file": "sample.wim",
+      "size": 36119,
+      "sha256": "56ca89542c97209e22791fc0733ff47b002a0b83789b32029e708879b09f9fca"
+    },
+    {
+      "name": "pa30_sha256_sample",
+      "format": "updatecompression_pa30_sha256",
+      "params": {
+        "file_type_set": "DELTA_FILE_TYPE_RAW (0x1)",
+        "hash_alg": "CALG_SHA_256 (0x800C)",
+        "file_time_zeroed": true,
+        "msdelta_compatible": false,
+        "source_os": "Windows 11 26H2 (26300.10251) UpdateCompression.dll",
+        "roundtrip_verified": true
+      },
+      "source_file": "pa30_sample.source.bin",
+      "source_size": 2496,
+      "source_sha256": "6a40641e072c9390e07b6e3423b58d6541275232300dcdef88db20db6b811f68",
+      "target_file": "pa30_sample.target.bin",
+      "target_size": 2504,
+      "target_sha256": "a1ee38641a0390ebbbc6426180f7fb2468489cb7064e658a350ae21ce3dd0e24",
+      "delta_file": "pa30_sha256_sample.delta.pa30",
+      "delta_size": 132,
+      "delta_sha256": "231a68157a58ff06e0ba6d878581bdbe90ebba9ce9832b3181a00e8caffa7d18"
+    }
+  ]
+}

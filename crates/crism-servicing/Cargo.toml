@@ -1,0 +1,20 @@
+[package]
+name = "crism-servicing"
+description = "Offline Windows servicing (Features, DriverStore, AppX, PPKG, Intl, pending.xml) for crism."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+crism-types.workspace = true
+crism-wim.workspace = true
+quick-xml.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+crism-hive.workspace = true
+
+[lints]
+workspace = true

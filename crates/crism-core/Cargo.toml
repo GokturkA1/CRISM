@@ -1,0 +1,36 @@
+[package]
+name = "crism-core"
+description = "High-level facade and orchestration library for crism."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+default = ["ffu", "vhd", "servicing", "dism-aliases", "encrypted-stream-api"]
+mount-fuse = ["crism-mount/mount-fuse"]
+mount-winfsp = ["crism-mount/mount-winfsp"]
+ntfs-windows = ["crism-ntfs/ntfs-windows"]
+ntfs-raw = ["crism-ntfs/ntfs-raw"]
+sidecar-sqlite = ["crism-ntfs/sidecar-sqlite"]
+ffu = ["dep:crism-disk", "crism-disk/ffu"]
+vhd = ["dep:crism-disk", "crism-disk/vhd"]
+servicing = ["dep:crism-servicing"]
+dism-aliases = []
+encrypted-stream-api = ["crism-types/encrypted-stream-api", "crism-wim/encrypted-stream-api"]
+
+[dependencies]
+crism-codecs.workspace = true
+crism-disk = { workspace = true, optional = true }
+crism-hive.workspace = true
+crism-mount.workspace = true
+crism-ntfs.workspace = true
+crism-servicing = { workspace = true, optional = true }
+crism-types.workspace = true
+crism-wim.workspace = true
+serde.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

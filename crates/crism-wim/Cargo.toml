@@ -1,0 +1,21 @@
+[package]
+name = "crism-wim"
+description = "WIM, SWM, and solid ESD container reader and writer for crism."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+default = ["encrypted-stream-api"]
+encrypted-stream-api = ["crism-types/encrypted-stream-api"]
+
+[dependencies]
+crism-codecs.workspace = true
+crism-types.workspace = true
+quick-xml.workspace = true
+sha1.workspace = true
+
+[lints]
+workspace = true

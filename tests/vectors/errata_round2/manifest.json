@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "description": "Round 2 synthetic errata vectors for the final 3 crism M9 issues (zero Windows files or copyrighted content).",
+  "vectors": [
+    {
+      "name": "xpress_huff_tail_pad",
+      "format": "xpress_huff_0104_ntdll",
+      "params": {
+        "algorithm": "COMPRESSION_FORMAT_XPRESS_HUFF (0x0104)",
+        "body_len": 17,
+        "last_match": "step=17 lb=15 ob=3 off=10 mlen=1490 (ovf bytes ff cf 05 at body[12..15])",
+        "nb_before_off": 18,
+        "nb_after_off_raw": 15,
+        "trailing_pad_bytes": "0000 at body[15..17] (comp[271..273])",
+        "ntdll_full_status": "0x00000000 (1507/1507 exact)",
+        "ntdll_trim_2_status": "0xC0000242"
+      },
+      "raw_file": "xpress_huff_tail_pad.raw.bin",
+      "raw_size": 1507,
+      "raw_sha256": "af020b08496a3aa7c637054269fb9031316a12e077dd6ca57dd38c43310bd7a9",
+      "comp_file": "xpress_huff_tail_pad.comp.bin",
+      "comp_size": 273,
+      "comp_sha256": "74a805a1ad12931376023d6d7868a4be9f0360cc7423f2e960217836559d298f"
+    },
+    {
+      "name": "xpress_huff_meta_eof",
+      "format": "wim_swm_xpress_huff_meta_chunk0",
+      "params": {
+        "algorithm": "COMPRESSION_FORMAT_XPRESS_HUFF (0x0104)",
+        "source": "DISM /Split-Image part 1 METADATA chunk 0 (dwFlags=0x000200AA, res_flags=0x06)",
+        "body_len": 186,
+        "sym_256_event": "step=154 out_pos=565/704 pos=151/186 (NOT EOF; decode as lb=0, ob=0 => len=3, off=1)",
+        "ntdll_status": "0x00000000 (704/704 exact)",
+        "sym256_as_match_0_0": "704/704 exact",
+        "crism_prev_error": "rc=1392 EOF symbol encountered at 565 bytes, expected 704"
+      },
+      "raw_file": "xpress_huff_meta_eof.raw.bin",
+      "raw_size": 704,
+      "raw_sha256": "45474562d089005f2ed69960acb6442071a5ecdd02dfb8bdf76bc7935cb2c014",
+      "comp_file": "xpress_huff_meta_eof.comp.bin",
+      "comp_size": 442,
+      "comp_sha256": "cfc861a46ea3238baa49800b64aa704a15a68567bb4d88cf072dd8a86505c43f"
+    },
+    {
+      "name": "dism_hl_ads_ref",
+      "format": "wim_v1_13_none_hl_ads_dism26h2",
+      "params": {
+        "compression": "none (dwVersion=0x00010D00, dwFlags=0x00000000)",
+        "xml_dircount": 2,
+        "xml_filecount": 3,
+        "xml_totalbytes": 14656,
+        "xml_hardlinkbytes": 5280,
+        "contents": [
+          "empty/ (liSubdirOffset=680 -> u64 zero terminator)",
+          "sub/alpha.txt (5280 B, dwUnused@+0x54=0, ulHardLink@+0x58=0x015900000003A5DC)",
+          "sub/alpha_link.txt (hardlink, same ulHardLink@+0x58, lookup refcnt=2)",
+          "sub/beta.bin (4096 B, bHash@+0x40=0, wStreams@+0x60=2, STREAMENTRY[0] len=40 name='' + STREAMENTRY[1] len=48 name='meta' 19 B)"
+        ]
+      },
+      "file": "dism_hl_ads_ref.wim",
+      "size": 11803,
+      "sha256": "663e453b7dfa770bedd53bdc0186c20be5f446593a7fda83f7a3596b7ee9b418"
+    }
+  ]
+}

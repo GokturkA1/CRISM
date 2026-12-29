@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic addendum vectors generated during 26H2 Dirty-Room black-box oracle & errata pass (zero Windows files or copyrighted content).",
+  "vectors": [
+    {
+      "name": "lzms_x86_rip_rel",
+      "format": "lzms_raw",
+      "params": {
+        "algorithm": "COMPRESS_ALGORITHM_LZMS|COMPRESS_RAW (5|0x20000000)",
+        "instructions": [
+          "E8 rel32",
+          "48 8B 05",
+          "48 8B 0D",
+          "48 8D 05",
+          "48 8D 45",
+          "4C 8D 05",
+          "F0 83 05",
+          "FF 15"
+        ],
+        "roundtrip_verified": true
+      },
+      "raw_file": "lzms_x86_rip_rel.raw.bin",
+      "raw_size": 3712,
+      "raw_sha256": "c71f7da1150b1c6df3cf2e259cfc66d37d1eb185c1515c52ce72fd39022d4e9e",
+      "comp_file": "lzms_x86_rip_rel.lzms",
+      "comp_size": 1086,
+      "comp_sha256": "d47cd7f96c0937a35108e60fccf0dae2f86d4725623ac941efc8d7ce63639880"
+    },
+    {
+      "name": "pa30_intra",
+      "format": "updatecompression_pa30_intra_sha256",
+      "params": {
+        "source": "empty",
+        "hash_alg": "CALG_SHA_256 (0x800C)",
+        "file_time_zeroed": true,
+        "roundtrip_verified": true
+      },
+      "target_file": "pa30_intra.target.bin",
+      "target_size": 1640,
+      "target_sha256": "9bd5a3943cf3959c7a9446621eaaba81221c33089129caee3a02b6a20822130f",
+      "delta_file": "pa30_intra.delta.pa30",
+      "delta_size": 105,
+      "delta_sha256": "dea0bb8b4a9639345fefdd8b5f70ac49cc47b6e9b2d62c2f31ca379e039977b7"
+    },
+    {
+      "name": "pa30_inter_sha1",
+      "format": "msdelta_pa30",
+      "params": {
+        "hash_alg": "CALG_SHA1 (0x8004)",
+        "roundtrip_verified": true
+      },
+      "source_file": "pa30_inter.source.bin",
+      "source_size": 2800,
+      "source_sha256": "cbef122d6a6c38d48dd1625c0939248807e8371ca82a895fa6322ede209dcf97",
+      "target_file": "pa30_inter.target.bin",
+      "target_size": 1402,
+      "target_sha256": "8f4cdb0cf4545329bc5c59358219de09ba338264a6af36a0c403f555e135f21d",
+      "delta_file": "pa30_inter_sha1.delta.pa30",
+      "delta_size": 96,
+      "delta_sha256": "f9a24deee788597d13ad495465a4cdd553274cf20a394e8a01a6fc8c4e818e31"
+    },
+    {
+      "name": "pa30_inter_sha256",
+      "format": "updatecompression_pa30_sha256",
+      "params": {
+        "hash_alg": "CALG_SHA_256 (0x800C)",
+        "file_time_zeroed": true,
+        "roundtrip_verified": true
+      },
+      "source_file": "pa30_inter.source.bin",
+      "source_size": 2800,
+      "source_sha256": "cbef122d6a6c38d48dd1625c0939248807e8371ca82a895fa6322ede209dcf97",
+      "target_file": "pa30_inter.target.bin",
+      "target_size": 1402,
+      "target_sha256": "8f4cdb0cf4545329bc5c59358219de09ba338264a6af36a0c403f555e135f21d",
+      "delta_file": "pa30_inter_sha256.delta.pa30",
+      "delta_size": 108,
+      "delta_sha256": "b3e1f061e643b30e5cdfe9ffee74010423d9e02cef81afff20dfce06873b5c9c"
+    },
+    {
+      "name": "lzx_wim_32k",
+      "format": "wim_lzx_32k",
+      "params": {
+        "version": "0x10d00",
+        "hdr_flags": "0x40002",
+        "res_flags": "0x4",
+        "first_block_type": 1,
+        "is_short_block": 1,
+        "wimgapi_load_ok": true
+      },
+      "raw_file": "lzx_wim_32k.raw.bin",
+      "raw_size": 32768,
+      "raw_sha256": "0810a80634dfc2f049afdbe38383b98e32863865d1e420b911ba2a32729899ab",
+      "comp_file": "lzx_wim_32k.comp.bin",
+      "comp_size": 134,
+      "comp_sha256": "b5a96f6881fb4a99a56a02cb59cc29a064fa27595311e81d698f26fcde5cb404"
+    },
+    {
+      "name": "dism_lzx_sample",
+      "format": "wim_v1_13_lzx_dism26h2",
+      "params": {
+        "compression": "LZX (max)",
+        "contents": [
+          "sub/alpha.txt",
+          "sub/alpha_link.txt (hardlink)",
+          "sub/beta.bin",
+          "sub/beta.bin:meta (ADS)",
+          "empty/"
+        ]
+      },
+      "file": "dism_lzx_sample.wim",
+      "size": 2150,
+      "sha256": "e8283f9d2046ea8cc61a2c823f722fd5d9598dae35dd7195ed53c7728c767467"
+    },
+    {
+      "name": "dism_xpress_sample",
+      "format": "wim_v1_13_xpress_huff_dism26h2",
+      "params": {
+        "compression": "DISM /Compress:fast (dwFlags=0x20082)",
+        "actual_chunk_codec": "XPRESS_HUFF (0x0104, 256-byte Huffman table)",
+        "ntdll_verified": "0x0003->0xC0000242, 0x0104->0x00000000 (data 8200B & meta 576B)",
+        "contents": [
+          "alpha.txt (8200 B)"
+        ]
+      },
+      "file": "dism_xpress_sample.wim",
+      "size": 1848,
+      "sha256": "03ab0186d838876fa948bca294fa4a0b827206aa2b1fa8999b12a93ee541d814"
+    },
+    {
+      "name": "dism_solid_sample",
+      "format": "esd_v0_14_solid_lzms_dism26h2",
+      "params": {
+        "compression": "LZMS solid (recovery, dwFlags=0x80082, dwVersion=0x0E00)",
+        "solid_container_sentinel": "bHash=0, liOriginalSize=0x100000000",
+        "solid_virtual_file_rule": "bHash!=0, liOffset=solid_stream_offset, liSize=uncomp_len, liOriginalSize=0",
+        "source": "DISM /Export-Image from dism_lzx_sample.wim"
+      },
+      "file": "dism_solid_sample.esd",
+      "size": 1882,
+      "sha256": "c069932cbda265c28ef4cc26f722b8539c23a9d7329d9a50c3c84448f1cf93f2"
+    },
+    {
+      "name": "regf_unicode_test",
+      "format": "regf_v1_5_format1_unicode",
+      "params": {
+        "format": 1,
+        "subkeys": [
+          "ASCII_Key",
+          "\u00d6zel\u00c7al\u0131\u015fma",
+          "\u0130stanbul\u015eehir",
+          "\u00dc\u011f\u015f\u00e7\u00f6\u0131_Test",
+          "\u65e5\u672c\u8a9e\u30c6\u30b9\u30c8"
+        ],
+        "note": "Kernel-saved lh_hash proves U+0131 dotless i is NOT uppercased in Windows invariant upcase table"
+      },
+      "file": "regf_unicode_test.hiv",
+      "size": 8192,
+      "sha256": "32683eda6be8d0137ac8357f6bd8128943b64304d57eac232e1a6473cc413e07"
+    },
+    {
+      "name": "xpress_huff_nb16_boundary",
+      "format": "xpress_huff_0104_ntdll",
+      "params": {
+        "algorithm": "COMPRESSION_FORMAT_XPRESS_HUFF (0x0104)",
+        "refill_rule": "refill ONLY when nb < 16 (nb <= 15); do NOT prefetch when nb == 16",
+        "nb16_trigger": "body_offset=16, out_pos=29, sym_lb=15, overflow_bytes=ff250b (u16=0x0b25, +3=2856)",
+        "ntdll_roundtrip_verified": true,
+        "nb_lt_16_result": "PASS (2885 B exact)",
+        "nb_le_16_result": "FAIL (eof_len_mismatch 58 != 2885)"
+      },
+      "raw_file": "xpress_huff_nb16_boundary.raw.bin",
+      "raw_size": 2885,
+      "raw_sha256": "81a9b0e9e0abcb84d91488ea6a22ade8554cc16efcc1a1226f204abf98266cba",
+      "comp_file": "xpress_huff_nb16_boundary.comp.bin",
+      "comp_size": 277,
+      "comp_sha256": "f2d7a3efd763116b816079be9887efe5c74def354935db9f6987d484a6b2112a"
+    }
+  ]
+}

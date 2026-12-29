@@ -1,0 +1,21 @@
+[package]
+name = "crism-disk"
+description = "FFU/SFU and VHD/VHDX container support over BlockDevice for crism."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+default = ["ffu", "vhd"]
+ffu = ["dep:crism-codecs", "dep:sha2"]
+vhd = []
+
+[dependencies]
+crism-types.workspace = true
+crism-codecs = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+
+[lints]
+workspace = true

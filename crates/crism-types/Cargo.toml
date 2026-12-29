@@ -1,0 +1,22 @@
+[package]
+name = "crism-types"
+description = "Shared error types, exit codes, primitive types, core traits, and golden vector verification harness for crism."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+default = ["encrypted-stream-api"]
+encrypted-stream-api = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true
